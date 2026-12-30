@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --color-canvas: #070a0f;
+  --color-panel: #0d121a;
+  --color-panel-2: #121925;
+  --color-panel-3: #182131;
+  --color-line: #1c2636;
+  --color-line-strong: #2b3a50;
+  --color-ink: #e7eef4;
+  --color-muted: #8c9bb0;
+  --color-faint: #5d6b80;
+  --color-accent: #6ef0c2;
+  --color-accent-strong: #3ee0ad;
+  --color-accent-ink: #04231a;
+  --color-blue: #7aa8ff;
+  --color-amber: #f5c26b;
+  --color-rose: #ff7d8a;
+  --color-violet: #b393ff;
+  --color-success: #5ee6a8;
+  --color-danger: #ff7b86;
+  --color-warn: #f6c177;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(900px 480px at 82% -10%, rgb(110 240 194 / 0.07), transparent 65%),
+      radial-gradient(760px 420px at 10% 0%, rgb(122 168 255 / 0.06), transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(110 240 194 / 0.28);
+    color: var(--color-ink);
+  }
+
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'] {
+    accent-color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  audio {
+    color-scheme: dark;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@layer utilities {
+  .lab-grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.028) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes lab-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.lab-progress-indeterminate {
+  animation: lab-scan 1.25s ease-in-out infinite;
+}
+
+@keyframes lab-level {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
